@@ -72,9 +72,12 @@ final class HandCrankStation extends CreateStation<HandMenu> {
         return Minecraft.getInstance().getPartialTick();
     }
 
-    /** The grip where Create draws it, {@code ahead} degrees further on and {@code out} off the plane. */
-    private Vec3 grip(HandCrankBlockEntity crank, double ahead, double out) {
-        double a = Math.toRadians(crank.getIndependentAngle(partialTick()) + ahead);
+    /** The grip where Create draws it, projected ahead by ticks to compensate for hand lag. */
+    private Vec3 grip(HandCrankBlockEntity crank, double aheadTicks, double out) {
+        // Released 6.0.8 returns radians (raw angle / 360), Maven build 291 returns raw degrees.
+        // Sample the same linear interpolation as Create's renderer, avoiding the renamed velocity field.
+        float angle = crank.getIndependentAngle(partialTick() + (float) aheadTicks);
+        double a = crank.getIndependentAngle(0) == crank.independentAngle ? Math.toRadians(angle) : angle;
         return origin.add(arm.scale(Math.cos(a))).add(quarter.scale(Math.sin(a))).add(normal.scale(out));
     }
 
@@ -190,7 +193,7 @@ final class HandCrankStation extends CreateStation<HandMenu> {
         HandCrankBlockEntity crank = grabbed ? blockEntity(HandCrankBlockEntity.class) : null;
         // the host's hand spring trails a moving target by 2 / stiffness seconds: aim that far round, so the fist stays on the grip
         return crank == null ? null
-                : new Vec3[] {grip(crank, crank.chasingAngularVelocity * 20 * 2 / STIFFNESS, 0.1), rest(false)};
+                : new Vec3[] {grip(crank, 20 * 2 / STIFFNESS, 0.1), rest(false)};
     }
 
     @Override

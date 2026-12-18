@@ -66,8 +66,8 @@ is in [FEASIBILITY.md](FEASIBILITY.md) and [NOTES.md](NOTES.md).
   menu-less stations yet, and mixing into the host was ruled out. The stock ticker and factory gauge are skipped too
   (see COVERAGE.md).
 - **Text and numbers are edited only in Create's window**: addresses, requester amounts, allow-partial.
-- **Other players don't see the slot contents.** The host's API does not publish add-on slot contents or effects to other
-  players yet.
+- **Other players see your arms, not the panel.** Your arms reach for the slot or button you're working on, turn the crank
+  or valve, and hold the item you picked up. The floating slots and their contents show on your screen only.
 - **The scenes use public host classes outside the `api` package** (`Scene`, `Picking`, `Anim`, `ItemPlacer`, ...). The
   host's add-on API is a preview, so a future host release could break the add-on.
 - **Spectators** right-clicking a station see vanilla's "can't open" message (NOTES.md says why).

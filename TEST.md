@@ -157,7 +157,7 @@ After each: the camera comes back smoothly, mouse and controls work, no window i
 ## 7. Automation and other players
 - [ ] **Deployer test (this was a server crash, now fixed).** Place a deployer powered by a creative motor. Put a toolbox, then a postbox, then a requester two blocks in front of it (one gap). Try the deployer empty-handed and holding an item. **The server must not crash.** Create's normal deployer behaviour applies.
 - [ ] Spectator mode, right-click a station: vanilla's "can't open" message appears. That's known and accepted; there is no crash.
-- [ ] A second player watching you work: you appear at the block. They don't see the slot contents move; that is a host API limit, not a bug.
+- [ ] A second player watching you work: your right arm reaches for each slot or button you hover, turns the crank or valve while you drag it, and holds the item on your cursor. About half a second after you leave, your arms drop back. The floating panel doesn't show for them.
 
 ## 8. Dedicated server
 Run a real Forge dedicated server with all three jars. It needs `eula=true` in `eula.txt`, which you accept yourself.

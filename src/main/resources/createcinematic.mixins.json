@@ -7,6 +7,10 @@
     "BlockStateBaseMixin",
     "ServerPlayerMixin"
   ],
+  "client": [
+    "ItemInHandLayerMixin",
+    "PlayerModelMixin"
+  ],
   "refmap": "createcinematic.refmap.json",
   "injectors": {
     "defaultRequire": 1

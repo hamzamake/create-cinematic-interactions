@@ -69,6 +69,20 @@ Unclear points were settled with the options below instead of stopping. Each ent
   Known limit: opening a screen releases the use key, so a held right-click doesn't repeat there; it's one 10-tick turn per click.
   Wall and ceiling cranks report `workOnTop() = false`, so the host allows them up to 1.85 above the feet instead of 1.42.
 
+## Other players' arms (added 2026-11-17)
+- **Arms only, not the panel.** The user picked arms that follow the hand over also drawing the floating panel for others (which would mean
+  sending slot contents to every watcher) or a fixed pose per block.
+- **The right hand is the working hand,** as in the host's scenes, so the cursor item goes in the right hand even for left-handed players.
+- **The server decides the item** (the player's real cursor stack); the client only says where its hands are, and only while it has that
+  block's menu open nearby.
+- **10 updates a second, eased on arrival,** and no "stop" message: a pose not refreshed for 0.6 s is dropped, which also covers a
+  disconnect or a dropped packet.
+- **Arms are aimed like vanilla aims a bow** (yaw and pitch from the shoulder), not bent: Minecraft's arm has no elbow. Shoulder heights
+  are vanilla's pivots (1.375 standing, 1.05 crouching).
+- **Hooked at the end of `PlayerModel#setupAnim`**, not `HumanoidModel`'s, so it runs after the host's own generic pose without relying on
+  mixin order. Tried with two players on both versions (2026-11-17): the right arm follows the hovered slot, the
+  cursor item shows in hand, an empty cursor shows an empty hand, and the arms drop back after leaving.
+
 ## Versions
 - **Create 6.0.10-280**, not 6.0.11. 6.0.11 exists only as CI builds on Create's Maven, without the documented `slim` artifact.
   6.0.10 is the newest release on CurseForge and Modrinth. Coordinates come from Create's developer docs

@@ -2,6 +2,7 @@ package dev.createcinematic.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import dev.createcinematic.ArmPose;
 import dev.dyslexic.cinematic.api.client.AddonMenuStation;
 import dev.dyslexic.cinematic.client.Anim;
 import dev.dyslexic.cinematic.client.CameraRig;
@@ -78,6 +79,7 @@ abstract class CreateStation<M extends AbstractContainerMenu> extends AddonMenuS
     private String pressed = "";
     private double pressedAt = -10;
     private boolean tookHeld;
+    private int poseTicks;
 
     /**
      * @param tilt    degrees the plane leans back from upright (0 = the block's face, 90 = lying flat)
@@ -400,6 +402,16 @@ abstract class CreateStation<M extends AbstractContainerMenu> extends AddonMenuS
     @Override
     public boolean busy() {
         return super.busy() || pulling();
+    }
+
+    /** Every other tick, where the hands are going (the host's hands follow the same targets), for the players around. */
+    @Override
+    public void tick() {
+        super.tick();
+        if (++poseTicks % 2 == 0 && menu() != null && !outro()) {
+            Vec3[] hands = handsOverride();
+            ArmPose.send(pos, hands != null ? hands[0] : aim != null ? aim : rest(true), hands != null ? hands[1] : rest(false));
+        }
     }
 
     @Override
